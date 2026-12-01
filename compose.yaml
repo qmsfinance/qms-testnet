@@ -35,7 +35,7 @@ services:
     image: ghcr.io/qmsfinance/qms-testnet/casimir-node:1a47ac0ec1
     restart: unless-stopped
     depends_on: [reth]
-    ports: ["9000:9000/tcp", "9000:9000/udp", "127.0.0.1:5052:5052"]
+    ports: ["9000:9000/tcp", "9000:9000/udp", "9001:9001/udp", "127.0.0.1:5052:5052"]
     volumes:
       - ./metadata:/metadata:ro
       - ./jwt.hex:/jwt.hex:ro
@@ -52,6 +52,7 @@ services:
       - --http-port=5052
       - --listen-address=0.0.0.0
       - --port=9000
+      - --quic-port=9001
       - --boot-nodes=/ip4/13.63.156.173/udp/9000/p2p/16Uiu2HAm6aZ6i8zcSLwkh7ZQSkAc31UWFK56HRmkiVptBDxFz6Ng,/ip4/13.63.195.238/udp/9000/p2p/16Uiu2HAmEyscQQzLXUBMd2qeGfX83KDhLFe5mWf3SC5STDWrP2et
       # Keeps every finalized state, for beacon API queries on old blocks; costs disk.
       - --reconstruct-historic-states
