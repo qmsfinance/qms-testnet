@@ -31,7 +31,13 @@ ones are under [Releases](https://github.com/qmsfinance/qms-testnet/releases).
 
 ## Upgrading
 
-Check out the release's tag, then compare block 0 of your running node with the bundle's:
+The [Run a Node guide](https://docs.qms.finance/for-developers/run-a-node/#update-the-node)
+uses `git pull` on a tracking branch. If you have checked out a release tag, HEAD is
+detached; fetch and check out the next release tag instead. Confirm the target
+release's genesis before resetting any node data.
+
+Check out the release's tag, then compare block 0 of your running node with the bundle's
+(using `curl` and `jq`):
 
 ```
 git fetch --tags && git checkout <release tag>
